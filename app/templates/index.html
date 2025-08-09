@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Stock and Crypto Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <button id="theme-toggle">Toggle Theme</button>
+    <h1>Welcome to the AI Stock and Crypto Analyzer</h1>
+
+    <form action="/" method="post">
+      <label for="asset_type">Asset Type:</label>
+      <select id="asset_type" name="asset_type">
+        <option value="stock">Stock</option>
+        <option value="crypto">Crypto</option>
+      </select>
+      <br><br>
+      <label for="ticker">Ticker:</label>
+      <input type="text" id="ticker" name="ticker" placeholder="e.g., AAPL or BTC-USD">
+      <br><br>
+      <input type="submit" value="Analyze">
+    </form>
+
+    {% if ticker %}
+      <h2>Analysis for {{ ticker }} ({{ asset_type|capitalize }})</h2>
+    {% endif %}
+
+    {% if stock_image %}
+    <h2>Stock Chart</h2>
+    <img src="{{ stock_image }}" alt="Stock Chart">
+    {% endif %}
+
+    {% if signal and signal != 'N/A' %}
+    <h2>Latest Signal</h2>
+    <p>
+        {{ signal }}
+        {% if signal == 'Buy' or signal == 'Sell' %}
+        (Confidence: {{ confidence }}%)
+        {% endif %}
+    </p>
+    {% endif %}
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Function to set the theme
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Event listener for the toggle button
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-mode')) {
+                setTheme('light');
+            } else {
+                setTheme('dark');
+            }
+        });
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            setTheme(savedTheme);
+        }
+    </script>
+</body>
+</html>
